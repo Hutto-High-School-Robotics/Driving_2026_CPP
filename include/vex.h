@@ -2,11 +2,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <vector>
-#include <array>
 
 #include "v5.h"
 #include "v5_vcs.h"
+
 
 #define waitUntil(condition)                                                   \
   do {                                                                         \
@@ -15,4 +14,3 @@
 
 #define repeat(iterations)                                                     \
   for (int iterator = 0; iterator < iterations; iterator++)
-

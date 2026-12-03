@@ -2,63 +2,27 @@
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
 /*    Author:       Zachary.Smith                                             */
-/*    Created:      10/14/2026, 12:40:32 PM                                    */
+/*    Created:      12/3/2026, 5:08:11 PM                                     */
 /*    Description:  V5 project                                                */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
-#include "robot_config.h"
-#include "autonomous.h"
-#include "tools.h"
+#include "vex.h"
 
-thread autonomous = thread();
+using namespace vex;
 
-int setupButtonConfig()
-{
-    Controller.ButtonX.pressed([]()
-                               {
-        wait(1, sec);
-        if (Controller.ButtonX.pressing() && !Autonomous::isAutonomous())
-        {
-            autonomous = thread([]() {
-                drive::pauseDrive();
-                Controller.Screen.clearScreen();
-                Controller.Screen.setCursor(1,1);
-                Controller.Screen.print("HOLD DIR OF");
-                Controller.Screen.setCursor(2,1);
-                Controller.Screen.print("FIDUCIAL NOW");
-                Controller.Screen.setCursor(3,1);
-                Controller.Screen.print("DEFAULT: RIGHT");
-                wait(2,sec);
-                if (Controller.ButtonLeft.pressing())
-                    Autonomous::startAutonomous(left); // * USE!!!
-                else
-                    Autonomous::startAutonomous(right);
-            });
-        } });
-    Controller.ButtonB.pressed([]()
-                               {
-        if (Autonomous::isAutonomous())
-        {
-            autonomous.interrupt();
-            Autonomous::postCancel();
-        } });
-    return 0;
-}
+// A global instance of vex::brain used for printing to the V5 brain screen
+vex::brain       Brain;
 
-int main()
-{
-    if (setupButtonConfig() == 0)
-    {
-        Brain.Screen.print("WE ARE GOOD");
-    }
-    Brain.Screen.newLine();
-    Brain.Screen.print("Hello V5");
-    thread driveLoop = thread([]()
-                              { drive::driveLoop(); });
+// define your global instances of motors and other devices here
 
-    while (true)
-    {
+
+int main() {
+
+    Brain.Screen.printAt( 10, 50, "Hello V5" );
+   
+    while(1) {
+        
         // Allow other tasks to run
-        vex::this_thread::sleep_for(10);
+        this_thread::sleep_for(10);
     }
 }
