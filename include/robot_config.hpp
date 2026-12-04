@@ -2,10 +2,13 @@
 #include "vex.h"
 
 // get the global config
-extern vex::brain Brain;
-extern vex::controller Controller;
-extern vex::aivision aiVision;
-extern vex::motor55 leftDrive;
-extern vex::motor55 rightDrive;
+extern inline vex::brain Brain{};
+extern inline vex::controller Controller{};
+extern inline vex::motor55 leftDrive{vex::PORT10, true};
+extern inline vex::motor55 rightDrive{vex::PORT20, false};
+extern inline vex::motor55 armMotor{vex::PORT9, false};
 
 // TODO: ADD ROBOT-SPECIFIC PARTS!!!
+
+extern inline vex::servo clawLeft(Brain.ThreeWirePort.A);
+extern inline vex::servo clawRight(Brain.ThreeWirePort.B);
