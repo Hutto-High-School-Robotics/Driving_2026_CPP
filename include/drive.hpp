@@ -1,6 +1,5 @@
 #pragma once
 #include "robot_config.hpp"
-#include <cmath>
 
 namespace drive
 {
@@ -42,9 +41,10 @@ namespace drive
 
     /**
      * @brief Determines the motor speeds based on controller input.
+     * @param mode The driving mode. Supports `arcade1` (left stuck fully drives), `arcade2` (split,, left stick up/down for forward/back, right stick left/right for turning), and `tank` (both sticks control each wheel independently).
      * @return A `std::array<double,2>` object (0: left, 1: right).
      */
-    std::array<double, 2> determineDrivingSpeeds();
+    std::array<double, 2> determineDrivingSpeeds(std::string mode);
 
     /**
      * @brief The raw drivetrain loop thread for the wheels.

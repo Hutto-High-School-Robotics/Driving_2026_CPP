@@ -1,4 +1,5 @@
 #include "drive.hpp"
+#include <cmath>
 
 volatile bool drive::isPaused{false};
 volatile bool drive::isClawOpen{false};
@@ -64,25 +65,38 @@ void drive::clawCloseLoop()
     }
 }
 
-std::array<double, 2> drive::determineDrivingSpeeds()
+std::array<double, 2> drive::determineDrivingSpeeds(std::string mode)
 {
-    double initSpeed = Controller.Axis3.position();
-    double turnSpeed = Controller.Axis1.position();
-    double left = initSpeed + turnSpeed;
-    double right = initSpeed - turnSpeed;
-
-    double maximum{std::max(std::abs(left), std::abs(right))};
-
-    // scale down if additions add beyond 100 percent
-    if (maximum > 100.0)
+    double left, right;
+    if (mode.compare("arcade1") == 0)
     {
-        left = (left / maximum);
-        right = (right / maximum);
+        double initSpeed = Controller.Axis3.position();
+        double turnSpeed = Controller.Axis1.position();
+        left = initSpeed + turnSpeed;
+        right = initSpeed - turnSpeed;
+
+        double maximum{std::max(std::abs(left), std::abs(right))};
+
+        // scale down if additions add beyond 100 percent
+        if (maximum > 100.0)
+        {
+            left = (left / maximum);
+            right = (right / maximum);
+        }
+        else
+        {
+            left /= 100.0;
+            right /= 100.0;
+        }
+    }
+    else if (mode.compare("tank") == 0)
+    {
+        left = Controller.Axis3.position();
+        right = Controller.Axis2.position();
     }
     else
     {
-        left /= 100.0;
-        right /= 100.0;
+        return std::array<double, 2>{0, 0};
     }
 
     std::array<double, 2> items = {left, right};
@@ -96,7 +110,7 @@ void drive::drivetrain()
     {
         if (!isPaused)
         {
-            auto speeds = determineDrivingSpeeds();
+            auto speeds = determineDrivingSpeeds("tank");
             leftDrive.spin(vex::forward, (DRIVE_BIAS[0] * (speeds[0])), vex::volt);
             rightDrive.spin(vex::forward, (DRIVE_BIAS[1] * (speeds[1])), vex::volt);
         }

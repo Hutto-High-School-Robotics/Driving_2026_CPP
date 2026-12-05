@@ -27,8 +27,8 @@ struct Pose2D
     bool valid;
 };
 
-std::map<int, std::pair<double, double>> tagFieldPos{
-    {0, {}}};
+// std::map<int, std::pair<double, double>> tagFieldPos{
+//     {0, {}}};
 
 double distance2D(Point p1, Point p2)
 {
