@@ -9,7 +9,14 @@ namespace drive
      */
     inline constexpr double driveBias[]{11.5, 12.0};
 
+    /**
+     * @brief Whether drivetrain is paused.
+     */
     inline volatile bool isPaused{false};
+
+    /**
+     * @brief Whether the claw is open.
+     */
     inline volatile bool isClawOpen{false};
 
     /**
@@ -45,7 +52,7 @@ namespace drive
 
     /**
      * @brief Determines the motor speeds based on controller input.
-     * @return A `std::array` containing 2 `double` values (0: left, 1: right).
+     * @return A `std::array<double,2>` object (0: left, 1: right).
      */
     inline std::array<double, 2> determineDrivingSpeeds()
     {
@@ -69,6 +76,47 @@ namespace drive
     }
 
     /**
+     * @brief The raw drivetrain loop thread for the wheels.
+     * Internal function. Do not use unless you know what you are doing with threads.
+     */
+    inline void drivetrain()
+    {
+        while (true)
+        {
+            if (!isPaused)
+            {
+                auto turning = determineDrivingSpeeds();
+                leftDrive.spin(vex::forward, driveBias[0] * turning[0] / 100.0, vex::volt);
+                rightDrive.spin(vex::forward, driveBias[1] * turning[1] / 100.0, vex::volt);
+            }
+            vex::task::sleep(5);
+        }
+    }
+
+    /**
+     * @brief The raw claw loop thread for this drivetrain.
+     * Internal function. Do not use unless you know what you are doing with threads.
+     */
+    inline void clawLoop()
+    {
+        while (true)
+        {
+            if (!isPaused)
+            {
+                if (Controller.ButtonL1.pressing())
+                {
+                    isClawOpen = false;
+                }
+                else if (Controller.ButtonL2.pressing())
+                {
+                    isClawOpen = true;
+                }
+            }
+            vex::task::sleep(5);
+        }
+    }
+
+    /**
      * @brief Closes claw.
      */
     inline void closeClaw()
@@ -82,41 +130,6 @@ namespace drive
     inline void openClaw()
     {
         isClawOpen = false;
-    }
-
-    namespace
-    {
-        inline void drivetrain()
-        {
-            while (true)
-            {
-                if (!isPaused)
-                {
-                    auto turning = determineDrivingSpeeds();
-                    leftDrive.spin(vex::forward, driveBias[0] * turning[0] / 100.0, vex::volt);
-                    rightDrive.spin(vex::forward, driveBias[1] * turning[1] / 100.0, vex::volt);
-                }
-                vex::task::sleep(5);
-            }
-        }
-        inline void clawLoop()
-        {
-            while (true)
-            {
-                if (!isPaused)
-                {
-                    if (Controller.ButtonL1.pressing())
-                    {
-                        isClawOpen = false;
-                    }
-                    else if (Controller.ButtonL2.pressing())
-                    {
-                        isClawOpen = true;
-                    }
-                }
-                vex::task::sleep(5);
-            }
-        }
     }
 
     /**
