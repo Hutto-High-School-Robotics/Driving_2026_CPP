@@ -11,7 +11,5 @@
 
 int main()
 {
-    Brain.Screen.printAt(10, 50, "Hello V5");
-
     drive::driveLoop();
 }
