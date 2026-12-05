@@ -110,11 +110,11 @@ void drive::clawLoop()
     {
         if (!isPaused)
         {
-            if (Controller.ButtonR1.pressing())
+            if (Controller.ButtonR2.pressing())
             {
                 isClawOpen = false;
             }
-            else if (Controller.ButtonR2.pressing())
+            else if (Controller.ButtonR1.pressing())
             {
                 isClawOpen = true;
             }
