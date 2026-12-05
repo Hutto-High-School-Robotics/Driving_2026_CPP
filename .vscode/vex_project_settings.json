@@ -5,11 +5,11 @@
 	},
 	"project": {
 		"name": "BestRoboticsDrivingCpp",
-		"description": "Drive Program for Vex Robotics",
-		"creationDate": "10/14/2026, 12:40:32 PM",
+		"description": "",
+		"creationDate": "12/3/2026, 5:08:11 PM",
 		"platform": "V5",
 		"language": "cpp",
-		"slot": 1,
+		"slot": 2,
 		"sdkVersion": "V5_20240802_15_00_00",
 		"cpp": {
 			"includePath": [],
