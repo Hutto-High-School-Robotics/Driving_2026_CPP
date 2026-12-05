@@ -1,5 +1,6 @@
 #pragma once
 #include "robot_config.hpp"
+#include <cmath>
 
 namespace drive
 {
@@ -8,28 +9,63 @@ namespace drive
      */
     inline constexpr double driveBias[]{11.5, 12.0};
 
-    namespace
+    inline volatile bool isPaused{false};
+    inline volatile bool isClawOpen{false};
+
+    /**
+     * @brief The raw claw loop thread for this drivetrain.
+     * Internal function. Do not use unless you know what you are doing with threads.
+     */
+    inline void clawCloseLoop()
     {
-        inline void clawCloseLoop()
+        while (true)
         {
-            while (true)
+            if (isClawOpen)
             {
-                if (isClawOpen)
+                clawLeft.setPosition(0, vex::deg);
+                clawRight.setPosition(0, vex::deg);
+                vex::task::sleep(10);
+                clawLeft.setPosition(-50, vex::deg);
+                clawRight.setPosition(50, vex::deg);
+                // 10 * 100 = 1000, so 1 second of wait. check every 10 s
+                for (size_t i{}; i < 100; ++i)
                 {
-                    clawLeft.setPosition(0, vex::deg);
-                    clawRight.setPosition(0, vex::deg);
                     vex::task::sleep(10);
-                    clawLeft.setPosition(-50, vex::deg);
-                    clawRight.setPosition(50, vex::deg);
-                    vex::task::sleep(1000);
-                }
-                else
-                {
-                    clawLeft.setPosition(50, vex::deg);
-                    clawRight.setPosition(-50, vex::deg);
+                    if (!isClawOpen)
+                        break;
                 }
             }
+            else
+            {
+                clawLeft.setPosition(50, vex::deg);
+                clawRight.setPosition(-50, vex::deg);
+            }
         }
+    }
+
+    /**
+     * @brief Determines the motor speeds based on controller input.
+     * @return A `std::array` containing 2 `double` values (0: left, 1: right).
+     */
+    inline std::array<double, 2> determineDrivingSpeeds()
+    {
+        double initSpeed = Controller.Axis3.position();
+        double turnSpeed = Controller.Axis2.position();
+        double left = initSpeed + turnSpeed;
+        double right = initSpeed - turnSpeed;
+
+        double maximum{std::max(std::abs(left), std::abs(right))};
+
+        // scale down if additions add beyond 100 percent
+        if (maximum > 100.0)
+        {
+            left = (left / maximum) * 100.0;
+            right = (right / maximum) * 100.0;
+        }
+
+        std::array<double, 2> items = {left, right};
+
+        return items;
     }
 
     /**
@@ -50,16 +86,15 @@ namespace drive
 
     namespace
     {
-        inline volatile bool isPaused{false};
-        inline volatile bool isClawOpen{false};
         inline void drivetrain()
         {
             while (true)
             {
                 if (!isPaused)
                 {
-                    leftDrive.spin(vex::forward, driveBias[0] * (static_cast<double>(Controller.Axis3.position())) / 100.0, vex::volt);
-                    rightDrive.spin(vex::forward, driveBias[1] * (static_cast<double>(Controller.Axis2.position())) / 100.0, vex::volt);
+                    auto turning = determineDrivingSpeeds();
+                    leftDrive.spin(vex::forward, driveBias[0] * turning[0] / 100.0, vex::volt);
+                    rightDrive.spin(vex::forward, driveBias[1] * turning[1] / 100.0, vex::volt);
                 }
                 vex::task::sleep(5);
             }

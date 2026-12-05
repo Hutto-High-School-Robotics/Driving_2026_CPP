@@ -8,7 +8,5 @@ extern inline vex::motor55 leftDrive{vex::PORT10, true};
 extern inline vex::motor55 rightDrive{vex::PORT20, false};
 extern inline vex::motor55 armMotor{vex::PORT9, false};
 
-// TODO: ADD ROBOT-SPECIFIC PARTS!!!
-
 extern inline vex::servo clawLeft(Brain.ThreeWirePort.A);
 extern inline vex::servo clawRight(Brain.ThreeWirePort.B);
