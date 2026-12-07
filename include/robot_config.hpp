@@ -10,3 +10,5 @@ extern vex::motor55 armMotor;
 extern vex::aivision aiVision;
 extern vex::servo clawLeft;
 extern vex::servo clawRight;
+
+extern std::string driveMode;

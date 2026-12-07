@@ -110,7 +110,7 @@ void drive::drivetrain()
     {
         if (!isPaused)
         {
-            auto speeds = determineDrivingSpeeds("tank");
+            auto speeds = determineDrivingSpeeds(driveMode);
             leftDrive.spin(vex::forward, (DRIVE_BIAS[0] * (speeds[0])), vex::volt);
             rightDrive.spin(vex::forward, (DRIVE_BIAS[1] * (speeds[1])), vex::volt);
         }
