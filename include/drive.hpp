@@ -101,7 +101,7 @@ namespace drive
      * ! DO NOT USE !
      * ! BROKEN FUNCTIONALITY !
      */
-    void turn(double degrees, double speed = 50, vex::turnType dir = vex::right);
+    // void turn(double degrees, double speed = 50, vex::turnType dir = vex::right);
 
     /**
      * @brief Turns for a specified amount of time. Pauses driving, and resumes it when done, provided driving wasn't paused before.
