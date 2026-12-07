@@ -4,7 +4,7 @@
         "json": 2
     },
     "project": {
-        "name": "Tank - Tiny Chef",
+        "name": "Tank_TinyChef",
         "description": "Drivetrain Program for Tiny Chef - Uses Tank controls",
         "creationDate": "12/3/2026, 5:08:11 PM",
         "platform": "V5",

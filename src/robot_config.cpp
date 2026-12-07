@@ -7,3 +7,6 @@ vex::motor55 rightDrive = vex::motor55(vex::PORT1, false);
 vex::motor55 armMotor = vex::motor55(vex::PORT9, false);
 vex::servo clawLeft(Brain.ThreeWirePort.A);
 vex::servo clawRight(Brain.ThreeWirePort.B);
+
+// Drive mode
+std::string driveMode{"tank"};
