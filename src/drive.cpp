@@ -192,6 +192,7 @@ void drive::driveLoop()
     static vex::thread clawThread(clawLoop);
     static vex::thread armThread(armLoop);
     static vex::thread closeClawLoop(clawCloseLoop);
+    static vex::thread doorThread(doorLoop);
 }
 
 void drive::beginManualDrive(double speed)
