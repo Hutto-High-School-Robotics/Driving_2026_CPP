@@ -3,7 +3,7 @@
 
 namespace autonomous
 {
-    bool isInAutonomous{false};
+    extern bool isInAutonomous;
 
     /**
      * @brief Starts autonomous driving, dependant on corner.

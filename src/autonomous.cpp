@@ -1,5 +1,7 @@
 #include "autonomous.hpp"
 
+bool autonomous::isInAutonomous{false};
+
 void autonomous::AutonomousBackend(int_fast8_t dir)
 {
     double speed{50};

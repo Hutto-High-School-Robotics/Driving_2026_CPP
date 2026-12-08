@@ -24,6 +24,11 @@ namespace drive
     void lowerArm();
 
     /**
+     * @brief does what you think it does.
+     */
+    void stopArm();
+
+    /**
      * @brief Controls arm.
      */
     void armLoop();
@@ -32,6 +37,11 @@ namespace drive
      * @brief Whether the claw is open.
      */
     extern volatile bool isClawOpen;
+
+    /**
+     * @brief Whether the door openers are toggled.
+     */
+    extern volatile bool isDoorToggled;
 
     /**
      * @brief The raw claw loop thread for this drivetrain.
@@ -59,14 +69,25 @@ namespace drive
     void clawLoop();
 
     /**
+     * @brief The raw door opener thread.
+     * Internal function. Do not use unless you know what you are doing with threads.
+     */
+    void doorLoop();
+
+    /**
      * @brief Closes claw.
      */
-    inline void closeClaw();
+    void closeClaw();
 
     /**
      * @brief Opens claw.
      */
-    inline void openClaw();
+    void openClaw();
+
+    /**
+     * @brief Toggles door.
+     */
+    void doorToggle();
 
     /**
      * @brief Starts the drive loop.

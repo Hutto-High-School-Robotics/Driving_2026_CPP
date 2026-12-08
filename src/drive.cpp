@@ -3,6 +3,38 @@
 
 volatile bool drive::isPaused{false};
 volatile bool drive::isClawOpen{false};
+volatile bool drive::isDoorToggled{false};
+
+void drive::doorToggle()
+{
+    isDoorToggled = !isDoorToggled;
+    if (isDoorToggled)
+    {
+        doorLeft.setPosition(50, vex::deg);
+        doorRight.setPosition(50, vex::deg);
+    }
+    else
+    {
+        doorLeft.setPosition(-50, vex::deg);
+        doorRight.setPosition(-50, vex::deg);
+    }
+}
+
+void drive::doorLoop()
+{
+    while (true)
+    {
+        if (!isPaused)
+        {
+            if (Controller.ButtonA.pressing())
+            {
+                doorToggle();
+                vex::task::sleep(1000);
+            }
+        }
+        vex::wait(5, vex::msec);
+    }
+}
 
 void drive::raiseArm()
 {
@@ -12,6 +44,11 @@ void drive::raiseArm()
 void drive::lowerArm()
 {
     armMotor.spin(vex::reverse, 12.0, vex::volt);
+}
+
+void drive::stopArm()
+{
+    armMotor.stop();
 }
 
 void drive::armLoop()
