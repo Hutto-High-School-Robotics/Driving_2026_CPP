@@ -12,10 +12,19 @@
 
 void startAuto()
 {
+    bool right{true};
     drive::pauseDrive();
     int timer{2000};
     while (timer > 0)
     {
+        if (Controller.ButtonLeft.pressing())
+        {
+            right = false;
+        }
+        else if (Controller.ButtonRight.pressing())
+        {
+            right = true;
+        }
         vex::wait(100, vex::msec);
         timer -= 100;
         if (Controller.ButtonB.pressing())
@@ -24,11 +33,11 @@ void startAuto()
         }
     }
 
-    if (Controller.ButtonLeft.pressing())
+    if (!right)
     {
         autonomous::AutonomousMode(0);
     }
-    else if (Controller.ButtonRight.pressing())
+    else if (right)
     {
         autonomous::AutonomousMode(1);
     }

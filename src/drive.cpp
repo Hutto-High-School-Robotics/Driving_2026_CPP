@@ -176,12 +176,12 @@ void drive::clawLoop()
 
 void drive::closeClaw()
 {
-    isClawOpen = true;
+    isClawOpen = false;
 }
 
 void drive::openClaw()
 {
-    isClawOpen = false;
+    isClawOpen = true;
 }
 
 void drive::driveLoop()
