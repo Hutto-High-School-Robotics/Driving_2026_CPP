@@ -10,12 +10,12 @@ void drive::doorToggle()
     isDoorToggled = !isDoorToggled;
     if (isDoorToggled)
     {
-        doorLeft.setPosition(50, vex::deg);
+        doorLeft.setPosition(-50, vex::deg);
         doorRight.setPosition(50, vex::deg);
     }
     else
     {
-        doorLeft.setPosition(-50, vex::deg);
+        doorLeft.setPosition(50, vex::deg);
         doorRight.setPosition(-50, vex::deg);
     }
 }
@@ -29,7 +29,7 @@ void drive::doorLoop()
             if (Controller.ButtonA.pressing())
             {
                 doorToggle();
-                vex::task::sleep(1000);
+                vex::task::sleep(250);
             }
         }
         vex::wait(5, vex::msec);
