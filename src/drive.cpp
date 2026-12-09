@@ -3,7 +3,7 @@
 
 volatile bool drive::isPaused{false};
 volatile bool drive::isClawOpen{false};
-volatile bool drive::isDoorToggled{false};
+volatile bool drive::isDoorToggled{true};
 
 void drive::doorToggle()
 {
@@ -188,6 +188,7 @@ void drive::driveLoop()
 {
     Brain.Screen.setCursor(1, 1);
     Brain.Screen.print("Starting...");
+    doorToggle(); // set it to auto do it
     static vex::thread driving(drivetrain);
     static vex::thread clawThread(clawLoop);
     static vex::thread armThread(armLoop);

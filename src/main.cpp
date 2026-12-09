@@ -12,19 +12,32 @@
 
 void startAuto()
 {
-    vex::wait(2000, vex::msec);
+    drive::pauseDrive();
+    int timer{2000};
+    while (timer > 0)
+    {
+        vex::wait(100, vex::msec);
+        timer -= 100;
+        if (Controller.ButtonB.pressing())
+        {
+            return;
+        }
+    }
 
     if (Controller.ButtonLeft.pressing())
     {
         autonomous::AutonomousMode(0);
     }
-    else
+    else if (Controller.ButtonRight.pressing())
     {
         autonomous::AutonomousMode(1);
     }
+
+    drive::unpauseDrive();
 }
 
 int main()
 {
+    Controller.ButtonDown.pressed(startAuto);
     drive::driveLoop();
 }

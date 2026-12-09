@@ -4,7 +4,7 @@ bool autonomous::isInAutonomous{false};
 
 void autonomous::AutonomousBackend(int_fast8_t dir)
 {
-    double speed{50};
+    double speed{25};
     vex::turnType direct{vex::left};
     if (dir == 0)
     {
@@ -16,14 +16,17 @@ void autonomous::AutonomousBackend(int_fast8_t dir)
     }
 
     // begin driving
-
+    vex::wait(500, vex::msec); // wait to set controller down
     drive::beginManualDrive(speed);
-    vex::wait(500, vex::msec);
+    vex::wait(2000, vex::msec);
     drive::stopManualDrive(true);
-    drive::turn(direct, speed, 1500, vex::msec);
+    drive::turn(direct, speed, 1250, vex::msec);
     drive::beginManualDrive(speed);
-    vex::wait(500, vex::msec);
-    drive::stopManualDrive();
+    vex::wait(2000, vex::msec);
+    drive::stopManualDrive(true);
+    drive::lowerArm();
+    vex::wait(2000, vex::msec);
+    drive::stopArm();
 }
 
 void autonomous::AutonomousMode(int_fast8_t dir)
@@ -51,6 +54,8 @@ void autonomous::AutonomousMode(int_fast8_t dir)
         break;
     }
 
+    isInAutonomous = true;
+
     while (true)
     {
         vex::wait(100, vex::msec);
@@ -69,4 +74,6 @@ void autonomous::AutonomousMode(int_fast8_t dir)
             break;
         }
     }
+
+    drive::unpauseDrive();
 }
