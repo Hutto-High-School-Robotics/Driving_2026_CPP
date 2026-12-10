@@ -10,13 +10,13 @@ void drive::doorToggle()
     isDoorToggled = !isDoorToggled;
     if (isDoorToggled)
     {
-        doorLeft.setPosition(-50, vex::deg);
-        doorRight.setPosition(50, vex::deg);
+        leftDoorServo.setPosition(-50, vex::deg);
+        rightDoorServo.setPosition(50, vex::deg);
     }
     else
     {
-        doorLeft.setPosition(50, vex::deg);
-        doorRight.setPosition(-50, vex::deg);
+        leftDoorServo.setPosition(50, vex::deg);
+        rightDoorServo.setPosition(-50, vex::deg);
     }
 }
 
@@ -80,11 +80,11 @@ void drive::clawCloseLoop()
     {
         if (!isClawOpen)
         {
-            clawLeft.setPosition(0, vex::deg);
-            clawRight.setPosition(0, vex::deg);
+            leftClawServo.setPosition(0, vex::deg);
+            rightClawServo.setPosition(0, vex::deg);
             vex::wait(10, vex::msec);
-            clawLeft.setPosition(50, vex::deg);
-            clawRight.setPosition(-50, vex::deg);
+            leftClawServo.setPosition(50, vex::deg);
+            rightClawServo.setPosition(-50, vex::deg);
             // 10 * 100 = 1000, so 1 second of wait. check every 10 s
             for (size_t i{}; i < 100; ++i)
             {
@@ -95,8 +95,8 @@ void drive::clawCloseLoop()
         }
         else
         {
-            clawLeft.setPosition(-50, vex::deg);
-            clawRight.setPosition(50, vex::deg);
+            leftClawServo.setPosition(-50, vex::deg);
+            rightClawServo.setPosition(50, vex::deg);
         }
         vex::wait(5, vex::msec);
     }
@@ -148,8 +148,8 @@ void drive::drivetrain()
         if (!isPaused)
         {
             auto speeds = determineDrivingSpeeds(driveMode);
-            leftDrive.spin(vex::forward, (DRIVE_BIAS[0] * (speeds[0])), vex::volt);
-            rightDrive.spin(vex::forward, (DRIVE_BIAS[1] * (speeds[1])), vex::volt);
+            leftDriveMotor.spin(vex::forward, (DRIVE_BIAS[0] * (speeds[0]) / 100.0), vex::volt);
+            rightDriveMotor.spin(vex::forward, (DRIVE_BIAS[1] * (speeds[1]) / 100.0), vex::volt);
         }
         vex::wait(5, vex::msec);
     }
@@ -188,7 +188,8 @@ void drive::driveLoop()
 {
     Brain.Screen.setCursor(1, 1);
     Brain.Screen.print("Starting...");
-    doorToggle(); // set it to auto do it
+    leftDoorServo.setPosition(0, vex::deg);
+    rightDoorServo.setPosition(0, vex::deg);
     static vex::thread driving(drivetrain);
     static vex::thread clawThread(clawLoop);
     static vex::thread armThread(armLoop);
@@ -201,8 +202,8 @@ void drive::beginManualDrive(double speed)
     if (!(speed > 100 || speed < -100))
     {
         pauseDrive();
-        leftDrive.spin(vex::forward, DRIVE_BIAS[0] * (speed / 100), vex::volt);
-        rightDrive.spin(vex::forward, DRIVE_BIAS[1] * (speed / 100), vex::volt);
+        leftDriveMotor.spin(vex::forward, DRIVE_BIAS[0] * (speed / 100), vex::volt);
+        rightDriveMotor.spin(vex::forward, DRIVE_BIAS[1] * (speed / 100), vex::volt);
     }
 }
 
@@ -210,8 +211,8 @@ void drive::stopManualDrive(bool keepPaused)
 {
     if (isPaused)
     {
-        leftDrive.stop();
-        rightDrive.stop();
+        leftDriveMotor.stop();
+        rightDriveMotor.stop();
         if (!keepPaused) // if we choose not to keep it paused then let driver control run
             unpauseDrive();
     }
@@ -226,13 +227,13 @@ void drive::turn(vex::turnType dir, double speed, double time, vex::timeUnits un
 
     if (dir == vex::left)
     {
-        leftDrive.spin(vex::reverse, 12.0 * (speed / 100), vex::volt);
-        rightDrive.spin(vex::forward, 12.0 * (speed / 100), vex::volt);
+        leftDriveMotor.spin(vex::reverse, 12.0 * (speed / 100), vex::volt);
+        rightDriveMotor.spin(vex::forward, 12.0 * (speed / 100), vex::volt);
     }
     else if (dir == vex::right)
     {
-        leftDrive.spin(vex::forward, 12.0 * (speed / 100), vex::volt);
-        rightDrive.spin(vex::reverse, 12.0 * (speed / 100), vex::volt);
+        leftDriveMotor.spin(vex::forward, 12.0 * (speed / 100), vex::volt);
+        rightDriveMotor.spin(vex::reverse, 12.0 * (speed / 100), vex::volt);
     }
     vex::wait(time, unit);
 
