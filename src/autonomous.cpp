@@ -17,20 +17,14 @@ void autonomous::AutonomousBackend(int_fast8_t dir)
 
     // begin driving
     vex::wait(500, vex::msec); // wait to set controller down
-    drive::beginManualDrive(speed);
-    vex::wait(3000, vex::msec);
-    drive::stopManualDrive(true);
+    drive::driveFor(speed, 51, vex::inches, vex::forward);
     drive::turn(direct, 25, 850, vex::msec);
-    drive::beginManualDrive(speed);
-    vex::wait(1500, vex::msec);
-    drive::stopManualDrive(true);
+    drive::driveFor(speed, 16, vex::inches, vex::forward);
     drive::lowerArm();
     vex::wait(3000, vex::msec);
     drive::stopArm();
     drive::openClaw();
-    drive::beginManualDrive(-25);
-    vex::wait(1500, vex::msec);
-    drive::stopManualDrive();
+    drive::driveFor(speed, 16, vex::inches, vex::reverse);
     drive::unpauseDrive();
 }
 

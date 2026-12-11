@@ -6,7 +6,7 @@ namespace drive
     /**
      * @brief The "bias" of the motor controllers. Or, compensation at 100%.
      */
-    inline constexpr double DRIVE_BIAS[]{12.0, 12.0};
+    inline constexpr double DRIVE_BIAS[]{11.8, 12.0};
 
     /**
      * @brief Whether drivetrain is paused.
@@ -110,6 +110,15 @@ namespace drive
      * @param speed A percentage, from -100 to 100.
      */
     void beginManualDrive(double speed);
+
+    /**
+     * @brief Drives for a specified amount of inches.
+     * @param speed The speed to go, from 0 to 100.
+     * @param length How far to go.
+     * @param unit The unit of usage.
+     * @param dir The direction to go.
+     */
+    void driveFor(double speed, double length, vex::distanceUnits unit = vex::inches, vex::directionType dir = vex::forward);
 
     /**
      * @brief Stops manual driving. By default unpauses driving.

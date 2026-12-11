@@ -243,6 +243,43 @@ void drive::turn(vex::turnType dir, double speed, double time, vex::timeUnits un
     }
 }
 
+/* calculated via 2 points:
+(3,7) and
+(6, 20.5)
+
+This creates a line of 4.5v - 6.5; v is voltage (or speed). t is 1 second
+
+if 4.5v - 6.5 = d:
+d/t = (4.5v - 6.5) (d/t is distance per second)
+t/d = 1/(4.5v - 6.5)
+t = d/(4.5v-6.5)
+
+*/
+void drive::driveFor(double speed, double length, vex::distanceUnits unit, vex::directionType dir)
+{
+    const double MM_TO_IN{25.4};
+
+    if (unit == vex::mm)
+    {
+        length /= MM_TO_IN; // convert mm to inches
+    }
+
+    double voltageTarget{4.5 * (12.0 * (speed / 100.0)) - 6.5};
+
+    if (voltageTarget < 0)
+        return; // wont drive
+
+    double time{length / voltageTarget};
+
+    leftDriveMotor.spin(dir, DRIVE_BIAS[0] * (speed / 100), vex::volt);
+    rightDriveMotor.spin(dir, DRIVE_BIAS[1] * (speed / 100), vex::volt);
+
+    vex::wait(time, vex::sec);
+
+    leftDriveMotor.stop();
+    rightDriveMotor.stop();
+}
+
 void drive::pauseDrive()
 {
     isPaused = true;
