@@ -21,7 +21,7 @@ void autonomous::AutonomousBackend(int_fast8_t dir)
     drive::turn(direct, 25, 850, vex::msec);
     drive::driveFor(speed, 16, vex::inches, vex::forward);
     drive::lowerArm();
-    vex::wait(3000, vex::msec);
+    vex::wait(4000, vex::msec);
     drive::stopArm();
     drive::openClaw();
     drive::driveFor(speed, 16, vex::inches, vex::reverse);

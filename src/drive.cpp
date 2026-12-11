@@ -3,38 +3,6 @@
 
 volatile bool drive::isPaused{false};
 volatile bool drive::isClawOpen{false};
-volatile bool drive::isDoorToggled{true};
-
-void drive::doorToggle()
-{
-    isDoorToggled = !isDoorToggled;
-    if (isDoorToggled)
-    {
-        leftDoorServo.setPosition(-50, vex::deg);
-        rightDoorServo.setPosition(50, vex::deg);
-    }
-    else
-    {
-        leftDoorServo.setPosition(50, vex::deg);
-        rightDoorServo.setPosition(-50, vex::deg);
-    }
-}
-
-void drive::doorLoop()
-{
-    while (true)
-    {
-        if (!isPaused)
-        {
-            if (Controller.ButtonA.pressing())
-            {
-                doorToggle();
-                vex::task::sleep(250);
-            }
-        }
-        vex::wait(5, vex::msec);
-    }
-}
 
 void drive::raiseArm()
 {
@@ -96,6 +64,7 @@ void drive::clawCloseLoop()
         else
         {
             leftClawServo.setPosition(-50, vex::deg);
+            vex::wait(50, vex::msec);
             rightClawServo.setPosition(50, vex::deg);
         }
         vex::wait(5, vex::msec);
@@ -188,13 +157,10 @@ void drive::driveLoop()
 {
     Brain.Screen.setCursor(1, 1);
     Brain.Screen.print("Starting...");
-    leftDoorServo.setPosition(0, vex::deg);
-    rightDoorServo.setPosition(0, vex::deg);
     static vex::thread driving(drivetrain);
     static vex::thread clawThread(clawLoop);
     static vex::thread armThread(armLoop);
     static vex::thread closeClawLoop(clawCloseLoop);
-    static vex::thread doorThread(doorLoop);
 }
 
 void drive::beginManualDrive(double speed)
